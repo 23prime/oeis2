@@ -16,7 +16,7 @@ on:
     branches:
       - main
 
-name: build
+name: Test
 
 jobs:
   test:
