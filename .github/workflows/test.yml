@@ -52,6 +52,9 @@ jobs:
       STACK: stack --no-terminal --system-ghc --resolver ${{ matrix.plan.resolver }}
 
     steps:
+      - name: cicd-sensor
+        uses: cicd-sensor/cicd-sensor-action@2bc31a18949a77cd5f5bd452f24f00fbb507cdf6 # v0.0.41
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -99,6 +102,9 @@ jobs:
     permissions: {}
 
     steps:
+      - name: cicd-sensor
+        uses: cicd-sensor/cicd-sensor-action@2bc31a18949a77cd5f5bd452f24f00fbb507cdf6 # v0.0.41
+
       - name: Verify test results
         run: '[ "${TEST_RESULT}" = "success" ]'
         env:
