@@ -39,7 +39,6 @@ jobs:
           # - ghc: head
 
     runs-on: ubuntu-latest
-    continue-on-error: ${{ matrix.plan.allow-fail == true }}
     env:
       STACK: stack --no-terminal --system-ghc --resolver ${{ matrix.plan.resolver }}
 
