@@ -12,15 +12,11 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - "!**.md"
   pull_request:
     branches:
       - main
-    paths-ignore:
-      - "!**.md"
 
-name: build
+name: Test
 
 jobs:
   test:
@@ -83,3 +79,17 @@ jobs:
 
       - name: Test
         run: $STACK test
+
+  # The branch ruleset requires a status check named "check", which matrix jobs cannot provide.
+  check:
+    needs: test
+    if: always() # a skipped required check is treated as passing
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+
+    steps:
+      - name: Verify test results
+        run: '[ "${TEST_RESULT}" = "success" ]'
+        env:
+          TEST_RESULT: ${{ needs.test.result }}
